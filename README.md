@@ -134,6 +134,10 @@ service **2.4× faster at 20 users** (46 → 110 req/s). The remaining overhead 
 orchestration (about 9 ms per request) and Python's GIL. Results are in
 `loadtest/results/mock-0ms_sync-traces` (before) and `mock-0ms_async-traces` (after).
 
+Reproduced on 7 Dec 2026 on a second machine (Linux, 2 vCPU, 20 s per level): 16.1 / 82.1 /
+139.9 / 163.7 req/s at 1 / 5 / 10 / 20 users, P95 13 / 20 / 42 / 120 ms, 0% errors
+(`loadtest/results/mock-0ms_linux-2vcpu`).
+
 **2. Mocked model, 800 ms per call**: realistic latency, no provider limits.
 
 | users | req/s | P50 | P95 | errors |
@@ -208,8 +212,10 @@ cp .env.example .env            # add MISTRAL_API_KEY
 python -m recon.data_gen        # dev set; RECON_DATASET=test for the held-out set
 python -m recon.cli "Has supplier Dupont's March invoice been paid, and does the bank amount match?"
 python -m recon.cli --mock "Is invoice DUP-2026-0003 from Dupont fully paid?"    # no API key needed
-pytest -q                       # 45 tests, no API calls
+pytest                          # 45 tests, no API calls (also run by CI on every push)
 ```
+
+A real trace record from the mock model is in `examples/sample_trace_mock.json`.
 
 API:
 
