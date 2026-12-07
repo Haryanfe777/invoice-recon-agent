@@ -1,0 +1,102 @@
+{
+    "request_id": "b5c8d28e7891",
+    "started_at": "2026-12-07T10:54:57.216+00:00",
+    "question": "Is invoice DUP-2026-0003 from Dupont fully paid?",
+    "model": "mock",
+    "agent_version": "v4",
+    "outcome": "answered",
+    "answer": {
+        "status": "partially_paid",
+        "invoice_number": "DUP-2026-0003",
+        "invoice_amount_ttc": 2996.39,
+        "paid_amount": 2840.18,
+        "amount_matches": false,
+        "evidence_transaction_ids": [
+            "TXN-00050"
+        ],
+        "explanation": "1 matching payment(s), total 2840.18 EUR."
+    },
+    "latency_ms": 10.8,
+    "llm_calls": 3,
+    "limiter_wait_ms": 0.0,
+    "tool_calls": 2,
+    "prompt_tokens": 2307,
+    "completion_tokens": 120,
+    "cost_usd": 0.0002667,
+    "steps": [
+        {
+            "i": 0,
+            "kind": "llm",
+            "latency_ms": 0.1,
+            "wait_ms": 0.0,
+            "prompt_tokens": 441,
+            "completion_tokens": 40,
+            "cost_usd": 5.61e-05,
+            "tool_calls": [
+                "search_invoices"
+            ],
+            "retries": 0,
+            "error": null
+        },
+        {
+            "i": 1,
+            "kind": "tool",
+            "tool": "search_invoices",
+            "args": {
+                "query": "DUP-2026-0003",
+                "top_k": 5
+            },
+            "latency_ms": 5.5,
+            "summary": "5 hit(s): DUP-2026-0003 Dupont SARL TTC 2996.39, DUP-2026-0002 Dupont SARL TTC 748.14, DUP-2026-0004 Dupont SARL TTC 3335.93, DUP-2026-0005 Dupont SARL TTC 1888.38, DUP-2026-0001 Dupont SARL TTC 10755.86",
+            "error": null
+        },
+        {
+            "i": 2,
+            "kind": "llm",
+            "latency_ms": 0.1,
+            "wait_ms": 0.0,
+            "prompt_tokens": 775,
+            "completion_tokens": 40,
+            "cost_usd": 8.95e-05,
+            "tool_calls": [
+                "query_ledger"
+            ],
+            "retries": 0,
+            "error": null
+        },
+        {
+            "i": 3,
+            "kind": "tool",
+            "tool": "query_ledger",
+            "args": {
+                "counterparty": "Dupont SARL",
+                "date_from": "2026-03-14",
+                "direction": "out",
+                "limit": 20
+            },
+            "latency_ms": 0.5,
+            "summary": "7 txn(s), total 25699.68: TXN-00050 DUPONT SARL 2840.18, TXN-00054 DUPONT SARL 3396.58, TXN-00081 DUPONT SARL 3335.93, TXN-00104 DUPONT SARL 12656.78, TXN-00131 DUPONT SARL 1581.83, TXN-00147 DUPONT SARL 755.35 ...",
+            "error": null
+        },
+        {
+            "i": 4,
+            "kind": "llm",
+            "latency_ms": 0.1,
+            "wait_ms": 0.0,
+            "prompt_tokens": 1091,
+            "completion_tokens": 40,
+            "cost_usd": 0.0001211,
+            "tool_calls": [
+                "final_answer"
+            ],
+            "retries": 0,
+            "error": null
+        },
+        {
+            "i": 5,
+            "kind": "verify",
+            "ok": true,
+            "problems": []
+        }
+    ]
+}
